@@ -1,0 +1,29 @@
+{
+  "name": "weather-app",
+  "version": "1.0.0",
+  "description": "Weather Application",
+  "homepage": "https://github.com/Pythonic2023/weather-app#readme",
+  "bugs": {
+    "url": "https://github.com/Pythonic2023/weather-app/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pythonic2023/weather-app.git"
+  },
+  "license": "ISC",
+  "author": "Pythonic",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "webpack serve --open --config webpack.dev.js",
+    "build": "webpack --config webpack.production.js"
+  },
+  "devDependencies": {
+    "html-webpack-plugin": "^5.6.8",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.1",
+    "webpack-merge": "^6.0.1"
+  }
+}
