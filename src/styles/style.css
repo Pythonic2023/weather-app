@@ -1,0 +1,30 @@
+@media screen and (min-width: 25rem) and (max-width: 30rem) {
+    body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        row-gap: 3rem;
+        align-items: center;
+        padding: 2rem;
+    }
+
+    .container {
+        background-color: rgb(196, 234, 235);
+        width: 80vw;
+        padding: 1rem;
+        text-align: center;
+        border-radius: 5rem;
+    }
+
+    .general-weather-container {
+        display: grid; 
+        grid-template-columns: 0.5fr 0.5fr; 
+    }
+
+    .general-weather-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
