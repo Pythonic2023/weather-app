@@ -9,7 +9,13 @@
     <h1 class="header">Pythonic's Weather</h1>
 
     <div class="container current-weather">
-        <h2>Temperature</h2>
+        <div class="title-toggle-container">
+            <h2>Temperature</h2> 
+            <div class="toggle-unit-container" data-unit-container="unit">
+                <button class="toggle-unit-button celsius-button" data-toggle="celsius">&deg;C</button>
+                <button class="toggle-unit-button fahrenheit-button" data-toggle="fahrenheit">&deg;F</button>
+            </div>
+        </div>
         <p data-weather-info="temp">Temp</p>
     </div>
 
