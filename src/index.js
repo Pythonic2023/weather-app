@@ -1,6 +1,5 @@
 import "./styles/style.css"
-
-// Function which takes location and returns weather data
+import { metricToUs, usToMetric } from "./conversion.js"
 
 const getLocation = function(location){
     const urlEncodedLocation = encodeURIComponent(location);
@@ -30,33 +29,28 @@ const getWeatherData = function(location){
 const toggleContainer = document.querySelector(`[data-unit-container]`);
 toggleContainer.addEventListener('click', (e) => {
   if (e.target.dataset.toggle === "celsius") {
-    convertToCelsius();
+    convertValues("metric");
   } else {
-    convertToFahrenheit();
+    convertValues("us");
   }
 });
 
-const convertToCelsius = function(){
+const convertValues = function(unit){
   const weatherInfoElementArray = document.querySelectorAll(`[data-weather-info]`)
   weatherInfoElementArray.forEach(element => {
     const selectedElement = document.querySelector(`[data-weather-info=${element.dataset.weatherInfo}]`);
     const elementValue = selectedElement.textContent;
     const strippedNumber = stripDegreeSymbol(elementValue);
-    const celsiusValue = roundValue((strippedNumber -32) / (9/5));
-    const meteoroligicalString = generateMeteoroligicalString(element.dataset.weatherInfo, celsiusValue, "metric");
-    updateValueOfElement(element.dataset.weatherInfo, meteoroligicalString);
-  })
-}
+    
+    let conversionValue;
+    
+    if(unit === "us"){
+      conversionValue = roundValue(metricToUs(element.dataset.weatherInfo, strippedNumber));
+    } else {
+      conversionValue = roundValue(usToMetric(element.dataset.weatherInfo, strippedNumber));
+    }
 
-const convertToFahrenheit = function(){
-  const weatherInfoElementArray = document.querySelectorAll(`[data-weather-info]`)
-  weatherInfoElementArray.forEach(element => {
-    const selectedElement = document.querySelector(`[data-weather-info=${element.dataset.weatherInfo}]`);
-    const elementValue = selectedElement.textContent;
-    //const elementValue = "40\u00B0C";
-    const strippedNumber = stripDegreeSymbol(elementValue);
-    const fahrenheitValue = roundValue((strippedNumber * 9/5) + 32);
-    const meteoroligicalString = generateMeteoroligicalString(element.dataset.weatherInfo, fahrenheitValue, "us");
+    const meteoroligicalString = generateMeteoroligicalString(element.dataset.weatherInfo, conversionValue, unit);
     updateValueOfElement(element.dataset.weatherInfo, meteoroligicalString);
   })
 }
@@ -75,10 +69,6 @@ const extractData = function(data, unit){
     // For first day in data extract: temp, humidity, windspeed, visibility, uvindex.
     const keywordArray = ["temp", "humidity", "windspeed", "visibility", "uvindex"];
     
-    /* 
-        Here I could call a function in order to get unit for each keyword, and pass that to updateValueOfElement.
-    */ 
-
     keywordArray.forEach((keyword) => {
         const roundedValue = roundValue(data.days[0][keyword]);
         const string = generateMeteoroligicalString(keyword, roundedValue, unit);
