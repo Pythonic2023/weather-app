@@ -27,4 +27,31 @@
         align-items: center;
     }
 
+    .title-toggle-container {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .toggle-unit-container {
+        display: flex;
+        align-self: center;
+    }
+
+    .toggle-unit-button {
+        transform: skew(-15deg);
+        height: fit-content;
+        width: fit-content;
+        border: 1px solid black;
+    }
+
+    .fahrenheit-button {
+        border-radius: 0 1rem 1rem 0;
+        border-left: 1px solid black;
+    }
+
+    .celsius-button {
+        border-radius: 1rem 0 0 1rem;
+    }
+
 }
