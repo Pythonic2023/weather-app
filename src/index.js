@@ -1,14 +1,23 @@
 import "./styles/style.css"
 import { metricToUs, usToMetric } from "./conversion.js"
+import { getLocalStorage, addLocalStorage } from "./localstorage.js";
 
 const getLocation = function(location){
     const urlEncodedLocation = encodeURIComponent(location);
-    getWeatherData(urlEncodedLocation);
+    checkUnitKey(urlEncodedLocation);
 }
 
-const getWeatherData = function(location){
-    const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=metric&include=hours&elements=datetime,temp,humidity,windspeed,visibility,uvindex`;
+const checkUnitKey = function(location){
+      if(getLocalStorage("unitKey") === null){
+      const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?include=hours&elements=datetime,temp,humidity,windspeed,visibility,uvindex`;
+      getWeatherData(url);
+    } else {
+      const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=${getLocalStorage("unitKey")}&include=hours&elements=datetime,temp,humidity,windspeed,visibility,uvindex`;
+      getWeatherData(url);
+    }
+}
 
+const getWeatherData = function(url){
     fetch(url)
         .then((response) => {
             if(response.ok){
@@ -18,10 +27,13 @@ const getWeatherData = function(location){
             }
     })
         .then((data) => {
-            const unit = getUnit(url);
+            const unit = getUnit(url); // If url does not have a unit, pass in "us" as default from getUnit
+            console.log(data)
+
             extractData(data, unit);
         })
         .catch((rejected) => {
+          console.log(rejected)
             return rejected;
         });   
 }
@@ -35,6 +47,10 @@ toggleContainer.addEventListener('click', (e) => {
   }
 });
 
+(function populateLocalStorageUnit(){
+  if(!getLocalStorage("unitKey")) addLocalStorage("us");
+})();
+
 const convertValues = function(unit){
   const weatherInfoElementArray = document.querySelectorAll(`[data-weather-info]`)
   weatherInfoElementArray.forEach(element => {
@@ -43,16 +59,23 @@ const convertValues = function(unit){
     const strippedNumber = stripDegreeSymbol(elementValue);
     
     let conversionValue;
-    
-    if(unit === "us"){
-      conversionValue = roundValue(metricToUs(element.dataset.weatherInfo, strippedNumber));
-    } else {
-      conversionValue = roundValue(usToMetric(element.dataset.weatherInfo, strippedNumber));
+    let unitKey = getLocalStorage("unitKey");
+    console.log(unitKey)
+
+    if(unitKey != null){
+      if(unit === "us" && unitKey !== "us"){
+        conversionValue = roundValue(metricToUs(element.dataset.weatherInfo, strippedNumber));
+      } else if(unit === "metric" && unitKey !== "metric"){
+        conversionValue = roundValue(usToMetric(element.dataset.weatherInfo, strippedNumber));
+      } else {
+        return;
+      }
     }
 
     const meteoroligicalString = generateMeteoroligicalString(element.dataset.weatherInfo, conversionValue, unit);
     updateValueOfElement(element.dataset.weatherInfo, meteoroligicalString);
   })
+  addLocalStorage(unit)
 }
 
 const stripDegreeSymbol = function(unstrippedValue){
@@ -66,7 +89,6 @@ const roundValue = function(undroundedValue){
 }
 
 const extractData = function(data, unit){
-    // For first day in data extract: temp, humidity, windspeed, visibility, uvindex.
     const keywordArray = ["temp", "humidity", "windspeed", "visibility", "uvindex"];
     
     keywordArray.forEach((keyword) => {
@@ -113,10 +135,14 @@ const updateValueOfElement = function(keyword, weatherValue){
 }
 
 const getUnit = function(url){
-  const regex = /unitGroup=([a-z]+)/gi;
-  const found = url.match(regex);
-  const unit = found[0].replace("unitGroup=", "");
-  return unit;
+    const regex = /unitGroup=([a-z]+)/gi;
+    const found = url.match(regex);
+    if(found !== null){
+      const unit = found[0].replace("unitGroup=", "");
+      return unit;
+    } else {
+      return "us"
+    }
 }
 
 getLocation("Toronto, Ontario");
