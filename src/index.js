@@ -2,6 +2,14 @@ import "./styles/style.css"
 import { metricToUs, usToMetric } from "./conversion.js"
 import { getLocalStorage, addLocalStorage } from "./localstorage.js";
 
+const locationForm = document.querySelector(`[data-location="form"]`);
+locationForm.addEventListener("submit", (event) => {
+  event.preventDefault()
+  const location = document.querySelector(`[data-location="input"]`).value;
+  getLocation(location);
+})
+
+
 const getLocation = function(location){
     const urlEncodedLocation = encodeURIComponent(location);
     checkUnitKey(urlEncodedLocation);

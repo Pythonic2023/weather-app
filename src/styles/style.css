@@ -54,4 +54,23 @@
         border-radius: 1rem 0 0 1rem;
     }
 
+    .hero-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .location-input {
+        width: 10rem;
+    }
+
+    .location-input::placeholder {
+        font-style: italic;
+    }
+
+    .hourly-weather {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+    }
 }
