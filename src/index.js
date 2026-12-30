@@ -153,4 +153,4 @@ const getUnit = function(url){
     }
 }
 
-getLocation("Toronto, Ontario");
+//getLocation("Toronto, Ontario");
