@@ -14,4 +14,8 @@ export default {
             template: "./src/template.html",
         }),
     ],
+    rules: {
+        test: /\.(woff2)$/i,
+        type: 'asset/resource',
+      },
 }
