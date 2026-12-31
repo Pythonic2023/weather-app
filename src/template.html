@@ -3,18 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Pythonic's Weather</title>
+    <!--Roboto Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container hero-section">
-        <h1 class="header">Pythonic's Weather</h1>
+        <h1 class="header roboto-header">Pythonic's Weather</h1>
         <form data-location="form">
             <input class="location-input" data-location="input" type="text" placeholder="location">
         </form>
     </div>
     <div class="container current-weather">
         <div class="title-toggle-container">
-            <h2>Temperature</h2> 
+            <h2 class="roboto-header">Temperature</h2> 
             <div class="toggle-unit-container" data-unit-container="unit">
                 <button class="toggle-unit-button celsius-button" data-toggle="celsius">&deg;C</button>
                 <button class="toggle-unit-button fahrenheit-button" data-toggle="fahrenheit">&deg;F</button>
@@ -25,17 +29,17 @@
 
     <div class="container hourly-weather">
         <div>
-            <h2>Morning</h2>
+            <h2 class="roboto-header">6AM</h2>
             <p>7</p>
         </div>
 
         <div>
-            <h2>Afternoon</h2>
+            <h2 class="roboto-header">12PM</h2>
             <p>18</p>
         </div>
 
         <div>
-            <h2>Night</h2>
+            <h2 class="roboto-header">6PM</h2>
             <p>21</p>
         </div>
     </div>
@@ -43,22 +47,22 @@
         <div class="general-weather-container container">
 
             <div class="general-weather-item">
-                <h2>Wind Speed</h2>
+                <h2 class="roboto-header">Wind Speed</h2>
                 <p data-weather-info="windspeed"></p>
             </div>
 
             <div class="general-weather-item">
-                <h2>Humidity</h2>
+                <h2 class="roboto-header">Humidity</h2>
                 <p data-weather-info="humidity"></p>
             </div>
 
             <div class="general-weather-item">
-                <h2>UV Index</h2>
+                <h2 class="roboto-header">UV Index</h2>
                 <p data-weather-info="uvindex"></p>
             </div>
 
             <div class="general-weather-item">
-                <h2>Visibility</h2>
+                <h2 class="roboto-header">Visibility</h2>
                 <p data-weather-info="visibility"></p>
             </div>
 
