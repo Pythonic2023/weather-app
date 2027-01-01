@@ -178,3 +178,6 @@ const getUnit = function(url){
       return "us"
     }
 }
+}
+
+//getLocation("Toronto, Ontario");
