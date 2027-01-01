@@ -35,7 +35,7 @@ const getWeatherData = function(url){
             }
     })
         .then((data) => {
-            const unit = getUnit(url); // If url does not have a unit, pass in "us" as default from getUnit
+            const unit = getUnit(url);
             console.log(data)
 
             extractData(data, unit);
@@ -63,6 +63,7 @@ const convertValues = function(unit){
   const weatherInfoElementArray = document.querySelectorAll(`[data-weather-info]`)
   weatherInfoElementArray.forEach(element => {
     const selectedElement = document.querySelector(`[data-weather-info=${element.dataset.weatherInfo}]`);
+    if(selectedElement.dataset.weatherInfo === "location") return;
     const elementValue = selectedElement.textContent;
     const strippedNumber = stripDegreeSymbol(elementValue);
     
@@ -97,12 +98,37 @@ const roundValue = function(undroundedValue){
 }
 
 const extractData = function(data, unit){
-    const keywordArray = ["temp", "humidity", "windspeed", "visibility", "uvindex"];
+    const keywordArray = 
+      [
+        "temp",
+        "humidity",
+        "windspeed",
+        "visibility", 
+        "uvindex", 
+        "location",
+        "time",
+      ];
     
     keywordArray.forEach((keyword) => {
+      if(keyword !== "location" && keyword !== "time"){
         const roundedValue = roundValue(data.days[0][keyword]);
         const string = generateMeteoroligicalString(keyword, roundedValue, unit);
         updateValueOfElement(keyword, string);
+      } else if(keyword === "location"){
+        updateValueOfElement(keyword, data.address);
+      } else if(keyword === "time"){
+        let hourIncrement = 1;
+        document.querySelectorAll(`[data-weather-info=${keyword}]`).forEach((element) => {
+          const hourNow = new Date().getHours();
+          let nextHour = hourNow + hourIncrement;
+          var suffix = nextHour >= 12 ? "PM":"AM"; 
+          let hour = ((nextHour + 11) % 12 + 1) + suffix;
+          element.textContent = hour;
+          element.nextElementSibling.textContent = generateMeteoroligicalString("temp", roundValue(data.days[0].hours[nextHour].temp), unit);
+          hourIncrement++;
+          console.log(data.days[0].hours.length)
+        });
+      }
     })
 }
 
@@ -151,6 +177,7 @@ const getUnit = function(url){
     } else {
       return "us"
     }
+}
 }
 
 //getLocation("Toronto, Ontario");

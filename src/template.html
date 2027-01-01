@@ -18,6 +18,7 @@
     </div>
     <div class="container current-weather">
         <div class="title-toggle-container">
+            <h2 data-weather-info="location"></h2> 
             <h2 class="roboto-header">Temperature</h2> 
             <div class="toggle-unit-container" data-unit-container="unit">
                 <button class="toggle-unit-button celsius-button" data-toggle="celsius">&deg;C</button>
@@ -29,6 +30,18 @@
 
     <div class="container hourly-weather">
         <div>
+            <h2 data-weather-info="time">Morning</h2>
+            <p data-weather-info="temp"></p>
+        </div>
+
+        <div>
+            <h2 data-weather-info="time">Afternoon</h2>
+            <p data-weather-info="temp"></p>
+        </div>
+
+        <div>
+            <h2 data-weather-info="time">Night</h2>
+            <p data-weather-info="temp"></p>
             <h2 class="roboto-header">6AM</h2>
             <p>7</p>
         </div>
