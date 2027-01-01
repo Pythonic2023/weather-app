@@ -14,7 +14,7 @@
     </div>
     <div class="container current-weather">
         <div class="title-toggle-container">
-            <h2>Temperature</h2> 
+            <h2 data-weather-info="location"></h2> 
             <div class="toggle-unit-container" data-unit-container="unit">
                 <button class="toggle-unit-button celsius-button" data-toggle="celsius">&deg;C</button>
                 <button class="toggle-unit-button fahrenheit-button" data-toggle="fahrenheit">&deg;F</button>
@@ -25,18 +25,18 @@
 
     <div class="container hourly-weather">
         <div>
-            <h2>Morning</h2>
-            <p>7</p>
+            <h2 data-weather-info="time">Morning</h2>
+            <p data-weather-info="temp"></p>
         </div>
 
         <div>
-            <h2>Afternoon</h2>
-            <p>18</p>
+            <h2 data-weather-info="time">Afternoon</h2>
+            <p data-weather-info="temp"></p>
         </div>
 
         <div>
-            <h2>Night</h2>
-            <p>21</p>
+            <h2 data-weather-info="time">Night</h2>
+            <p data-weather-info="temp"></p>
         </div>
     </div>
 
