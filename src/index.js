@@ -87,7 +87,6 @@ const convertValues = function(unit){
 }
 
 const stripDegreeSymbol = function(unstrippedValue){
-  console.log(`Unstripped: ${unstrippedValue}`)
   const strippedNumber = unstrippedValue.match(/\d+/);
   return strippedNumber[0];
 }

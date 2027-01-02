@@ -1,5 +1,18 @@
-@media screen and (min-width: 25rem) and (max-width: 30rem) {
-    
+
+@media screen and (min-width: 25rem) and (max-width: 35rem) {
+
+    .toggle-unit-button {
+        min-width: 2rem;
+        min-height: 2rem;
+        transform: skew(-15deg);
+        height: fit-content;
+        width: fit-content;
+        border: 1px solid black;
+        font-size: 1.2rem;
+    }
+}
+
+
     h1, h2, h3 {
         font-family: "Roboto", sans-serif;
         font-optical-sizing: auto;
@@ -24,13 +37,11 @@
     }
 
     .container {
-        border: 2px solid #D4D4D4;
+        border: 2px solid #dee0e0;
         border-radius: 1rem;
-        background-color: #FFFFFF;
-        width: 80vw;
+        width: 90vw;
         text-align: center;
-        padding: 1rem;
-        background: radial-gradient(white, #e6f6fc) padding-box;
+        padding: 0.5rem;
     }
 
     .general-weather-container {
@@ -57,18 +68,16 @@
 
     .toggle-unit-button {
         transform: skew(-15deg);
+        border: none;
         height: fit-content;
         width: fit-content;
-        border: 1px solid black;
-    }
-
-    .fahrenheit-button {
-        border-radius: 0 1rem 1rem 0;
-        border-left: 1px solid black;
+        background-color: #F7F7F7;
     }
 
     .celsius-button {
-        border-radius: 1rem 0 0 1rem;
+        border-color: black;
+        border: 1px solid #7a7a7a;
+        border-width: 0 1px 0 0;
     }
 
     .hero-section {
@@ -90,4 +99,3 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 2rem;
     }
-}
