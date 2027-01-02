@@ -1,9 +1,16 @@
 @media screen and (min-width: 25rem) and (max-width: 30rem) {
     
-    .roboto-header {
+    h1, h2, h3 {
         font-family: "Roboto", sans-serif;
         font-optical-sizing: auto;
         font-weight: 500;
+        font-style: normal;
+    }
+
+    p {
+        font-family: "Roboto", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 300;
         font-style: normal;
     }
     
